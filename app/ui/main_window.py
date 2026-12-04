@@ -10,7 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QPoint, QRunnable, Qt, QThreadPool, QTimer, QUrl, Signal
-from PySide6.QtGui import QColor, QDesktopServices, QGuiApplication, QMouseEvent
+from PySide6.QtGui import QAction, QColor, QDesktopServices, QGuiApplication, QKeySequence, QMouseEvent
 from PySide6.QtWidgets import (
     QApplication,
     QDialog,
@@ -251,6 +251,7 @@ class MainWindow(QMainWindow):
         self.resize(1320, 840)
 
         self._build()
+        self._setup_shortcuts()
         QTimer.singleShot(0, self._restore_pane_width)
         self._size_grip = QSizeGrip(self)
         apply_pointer_cursors(self)
@@ -263,6 +264,23 @@ class MainWindow(QMainWindow):
         self._refresh_summary()
         self._refresh_footer_state()
         self.title_bar.sync_window_state()
+
+    def _setup_shortcuts(self) -> None:
+        bindings = (
+            ("Ctrl+O", self._on_import_files),
+            ("Ctrl+Shift+O", self._on_import_folder),
+            ("Ctrl+Return", self._on_export),
+            ("Ctrl+H", self._on_open_history),
+            ("Ctrl+,", self._on_open_settings),
+        )
+        self._shortcuts: list[QAction] = []
+        for sequence, callback in bindings:
+            action = QAction(self)
+            action.setShortcut(QKeySequence(sequence))
+            action.setShortcutContext(Qt.ShortcutContext.WindowShortcut)
+            action.triggered.connect(callback)
+            self.addAction(action)
+            self._shortcuts.append(action)
 
     def _build(self) -> None:
         frame = QWidget()
@@ -361,7 +379,7 @@ class MainWindow(QMainWindow):
         import_button = IconTextButton("add_photo_alternate", "Import", IconSize.SM)
         import_button.setObjectName("ImportButton")
         import_button.setAccessibleName("Import")
-        import_button.setToolTip("Import images from files or a folder")
+        import_button.setToolTip("Import images from files or a folder (Ctrl+O)")
         import_button.setMenu(self._build_import_menu(import_button))
         clear = IconTextButton("playlist_remove", "Clear Completed", IconSize.SM)
         clear.clicked.connect(self._on_clear_completed)
@@ -395,13 +413,13 @@ class MainWindow(QMainWindow):
         history_button = IconTextButton("history", "History", IconSize.SM)
         history_button.setObjectName("HistoryButton")
         history_button.setProperty("variant", "ghost")
-        history_button.setToolTip("View previous processing sessions")
+        history_button.setToolTip("View previous processing sessions (Ctrl+H)")
         history_button.clicked.connect(self._on_open_history)
         layout.addWidget(history_button)
 
         settings_button = IconTextButton("settings", "Settings", IconSize.SM)
         settings_button.setProperty("variant", "ghost")
-        settings_button.setToolTip("Open application settings")
+        settings_button.setToolTip("Open application settings (Ctrl+,)")
         settings_button.clicked.connect(self._on_open_settings)
         layout.addWidget(settings_button)
         return bar

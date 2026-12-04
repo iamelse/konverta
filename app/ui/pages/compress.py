@@ -199,14 +199,19 @@ class InspectorPanel(QWidget):
         selected_label = f"Compress selected ({selected_count})" if selected_count else "Compress selected"
         self.export_button.setText(all_label)
         self.export_button.setEnabled(can_export)
-        self.export_button.setToolTip(export_hint or ("Compress ready files" if can_export else "No export available"))
+        export_tooltip = export_hint or ("Compress ready files" if can_export else "No export available")
+        if can_export:
+            export_tooltip = f"{export_tooltip} (Ctrl+Enter)"
+        self.export_button.setToolTip(export_tooltip)
         self.export_selected_button.setText(selected_label)
         self.export_selected_button.setEnabled(can_export_selected)
         self.export_selected_button.setVisible(selected_count > 0)
-        self.export_selected_button.setToolTip(
-            selected_hint
-            or ("Compress selected ready files" if can_export_selected else "Select ready files to compress")
+        selected_tooltip = selected_hint or (
+            "Compress selected ready files" if can_export_selected else "Select ready files to compress"
         )
+        if can_export_selected:
+            selected_tooltip = f"{selected_tooltip} (Ctrl+Enter)"
+        self.export_selected_button.setToolTip(selected_tooltip)
 
     def set_export_active(self, active: bool) -> None:
         """Toggle both export actions while a batch is running."""

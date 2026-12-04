@@ -111,9 +111,9 @@ def test_inspector_action_state_uses_all_and_selected_actions(qapp: object) -> N
     )
     assert panel.export_button.isEnabled()
     assert panel.export_button.text() == "Compress all (2)"
-    assert panel.export_button.toolTip() == "Compress ready files"
+    assert panel.export_button.toolTip() == "Compress ready files (Ctrl+Enter)"
     assert panel.export_selected_button.isEnabled()
-    assert panel.export_selected_button.toolTip() == "Compress 1 selected file"
+    assert panel.export_selected_button.toolTip() == "Compress 1 selected file (Ctrl+Enter)"
 
 
 def test_footer_keeps_primary_action_and_secondary_selected_action(qapp: object) -> None:
@@ -294,7 +294,7 @@ def test_refresh_footer_state_tracks_selected_scope(qapp: object) -> None:
     assert panel.export_button.text() == "Compress all (2)"
     assert panel.export_selected_button.text() == "Compress selected (1)"
     assert not panel.export_selected_button.isHidden()
-    assert panel.export_selected_button.toolTip() == "Compress selected ready files"
+    assert panel.export_selected_button.toolTip() == "Compress selected ready files (Ctrl+Enter)"
 
     state.queue.selected_files = []
     MainWindow._refresh_footer_state(state)

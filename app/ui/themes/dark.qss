@@ -499,8 +499,11 @@ QCheckBox::indicator {
     background: #0C0E16;
 }
 QCheckBox::indicator:checked {
-    background: #B4C5FF;
-    border-color: #B4C5FF;
+    background: #2563EB;
+    border-color: #2563EB;
+}
+QCheckBox::indicator:focus {
+    border: 2px solid #B4C5FF;
 }
 
 /* ---- Sliders ---- */
@@ -530,6 +533,9 @@ QSlider::handle:horizontal {
 }
 QSlider::handle:horizontal:hover {
     background: #B4C5FF;
+}
+QSlider::handle:horizontal:focus {
+    border: 2px solid #B4C5FF;
 }
 
 /* ---- Scroll areas ---- */

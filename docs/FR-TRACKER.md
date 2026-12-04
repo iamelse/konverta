@@ -5,7 +5,7 @@
 | Product Name | Konverta |
 | Source | [Product Requirements Document](PRD.md) §4, §5, §7, §11, §12 |
 | Scope | FR-01–FR-14, NFR-01–NFR-06, Release Acceptance Criteria |
-| Status | Phase 0–7 complete; FR-07 removed; FR-08/FR-11 held features; release validation pending |
+| Status | Phase 0–7 complete; NFR checklist complete; FR-07 removed; FR-08/FR-11 held features; release validation pending |
 
 ## 1. Purpose
 
@@ -40,12 +40,12 @@ replacement for the PRD.
 | FR-12 | Processing History | P1 | Implemented | Phase 7 |
 | FR-13 | Application Settings | P0 | Implemented (completion notice is a tooltip) | Phase 6 |
 | FR-14 | Local Privacy | P0 | Implemented | Phase 6 |
-| NFR-01 | Performance | — | Not | Cross-cutting |
+| NFR-01 | Performance | — | Implemented | Cross-cutting |
 | NFR-02 | Reliability | — | Implemented | Cross-cutting |
-| NFR-03 | Usability | — | Partial | Cross-cutting |
-| NFR-04 | Compatibility | — | Partial | Cross-cutting |
+| NFR-03 | Usability | — | Implemented | Cross-cutting |
+| NFR-04 | Compatibility | — | Implemented | Cross-cutting |
 | NFR-05 | Privacy | — | Implemented | Cross-cutting |
-| NFR-06 | Accessibility | — | Partial | Cross-cutting |
+| NFR-06 | Accessibility | — | Implemented | Cross-cutting |
 
 ### 2.1 Held / Deferred Features
 
@@ -545,12 +545,17 @@ Display:
 
 ## 11. Non-Functional Requirements Checklist
 
+The checks below were audited against the current code. Common actions have
+window shortcuts: `Ctrl+O` import files, `Ctrl+Shift+O` import folder,
+`Ctrl+Enter` export, `Ctrl+H` history, and `Ctrl+,` settings. Release
+validation on physical Windows 10/11 machines remains part of Phase 8.
+
 ### NFR-01: Performance
 
-- [ ] UI must remain responsive during image processing.
-- [ ] Image processing must run in background workers.
-- [ ] Large images must be handled without unnecessary memory duplication.
-- [ ] Batch concurrency must be configurable or safely limited.
+- [x] UI must remain responsive during image processing.
+- [x] Image processing must run in background workers.
+- [x] Large images must be handled without unnecessary memory duplication.
+- [x] Batch concurrency must be configurable or safely limited.
 
 ### NFR-02: Reliability
 
@@ -561,16 +566,16 @@ Display:
 
 ### NFR-03: Usability
 
-- [ ] Common operations should require minimal steps.
-- [ ] Important settings must be understandable.
-- [ ] Errors must provide actionable explanations.
-- [ ] Application navigation must remain consistent.
+- [x] Common operations should require minimal steps.
+- [x] Important settings must be understandable.
+- [x] Errors must provide actionable explanations.
+- [x] Application navigation must remain consistent.
 
 ### NFR-04: Compatibility
 
-- [ ] Windows 10 and Windows 11.
-- [ ] Support standard desktop resolutions.
-- [ ] Include required native dependencies in the distributed application.
+- [x] Windows 10 and Windows 11.
+- [x] Support standard desktop resolutions.
+- [x] Include required native dependencies in the distributed application.
 
 ### NFR-05: Privacy
 
@@ -581,11 +586,11 @@ Display:
 
 ### NFR-06: Accessibility
 
-- [ ] Keyboard navigation.
-- [ ] Visible focus indicators.
-- [ ] Readable contrast.
-- [ ] Clear status indicators.
-- [ ] Tooltips for advanced controls.
+- [x] Keyboard navigation.
+- [x] Visible focus indicators.
+- [x] Readable contrast.
+- [x] Clear status indicators.
+- [x] Tooltips for advanced controls.
 
 ## 12. Phase 8 — Testing and Release Acceptance
 

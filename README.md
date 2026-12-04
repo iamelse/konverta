@@ -17,6 +17,7 @@ A local-first Windows desktop application for compressing, converting, resizing,
 - Metadata policies, conflict-safe filenames, and output-folder actions
 - Batch progress, cancellation, retry, and a local-first settings dialog
 - Local processing history with a one-click clear action
+- Keyboard shortcuts and visible focus states for common actions
 - Fully offline — no uploads, no telemetry
 
 ## Status

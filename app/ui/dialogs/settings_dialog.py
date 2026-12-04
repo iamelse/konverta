@@ -268,7 +268,7 @@ class SettingsDialog(QDialog):
         browse.clicked.connect(self._browse_output)
         directory_row.addWidget(self.output_dir, 1)
         directory_row.addWidget(browse)
-        self._add_row(form, "Default output directory", directory_row)
+        self._add_row(form, "Default output directory", directory_row, self.output_dir)
         body.addLayout(form)
         column.addWidget(section)
 
@@ -291,7 +291,7 @@ class SettingsDialog(QDialog):
         open_output.clicked.connect(self._emit_open_output)
         suffix_row.addWidget(self.filename_suffix, 1)
         suffix_row.addWidget(open_output)
-        self._add_row(form, "Filename suffix", suffix_row)
+        self._add_row(form, "Filename suffix", suffix_row, self.filename_suffix)
         body.addLayout(form)
         column.addWidget(section)
 
@@ -443,9 +443,18 @@ class SettingsDialog(QDialog):
         return form
 
     @staticmethod
-    def _add_row(form: QFormLayout, label: str, field: QLayout | QWidget) -> None:
+    def _add_row(
+        form: QFormLayout,
+        label: str,
+        field: QLayout | QWidget,
+        buddy: QWidget | None = None,
+    ) -> None:
         label_widget = QLabel(label)
         label_widget.setObjectName("SettingsFieldLabel")
+        target = buddy if buddy is not None else (field if isinstance(field, QWidget) else None)
+        if target is not None:
+            label_widget.setBuddy(target)
+            target.setAccessibleName(label)
         form.addRow(label_widget, field)
 
     @staticmethod
