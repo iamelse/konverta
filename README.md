@@ -16,6 +16,7 @@ A local-first Windows desktop application for compressing, converting, resizing,
 - Orientation-safe previews with background processing
 - Metadata policies, conflict-safe filenames, and output-folder actions
 - Batch progress, cancellation, retry, and a local-first settings dialog
+- Local processing history with a one-click clear action
 - Fully offline — no uploads, no telemetry
 
 ## Status
@@ -24,8 +25,8 @@ The single-window PySide6 interface is implemented. Real file import, queue
 management, compression, conversion, resizing, metadata handling, output
 writing, batch progress, cancellation, retry, conflict-safe filenames,
 output-folder actions, orientation-safe previews, background processed
-previews, RAW development through LibRaw, and a local-first settings dialog are
-wired through workers.
+previews, RAW development through LibRaw, a local-first settings dialog, and a
+local processing-history dialog are wired through workers.
 
 Known gaps: queue cards do not show image dimensions, the PNG lossless toggle is
 inert, RAW 16-bit output and ICC tagging are not honored, and the completion
@@ -38,7 +39,6 @@ The following features are intentionally held for a later release:
 - Metadata configuration UI (exports currently strip all metadata)
 - Before/after image comparison (the preview is After only)
 - Preview zoom controls (the preview currently always fits)
-- Processing history
 
 ## Documentation
 

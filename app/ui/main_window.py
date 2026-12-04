@@ -30,17 +30,20 @@ from PySide6.QtWidgets import (
 from app.core.config import AppSettings
 from app.core.constants import APP_NAME, APP_VERSION, IMAGE_DIALOG_FILTER, WINDOW_TITLE
 from app.core.estimation import format_size, savings_percent
+from app.core.history import HistoryRecord, now_timestamp
 from app.core.privacy import cleanup_stale_temp_dirs
 from app.core.processing import ProcessingOptions, RawOptions, ResizeOptions
 from app.core.transform import output_size
 from app.engines.pillow_engine import available_formats
 from app.services.compression_service import CompressionService, ProcessResult
 from app.services.estimation_service import EstimationService
+from app.services.history_service import HistoryService
 from app.services.import_registry import ImportRegistry, normalize_path_key
 from app.services.import_service import ImportSummary
 from app.services.preview_scheduler import PreviewScheduler
 from app.ui.dialogs.confirm_dialog import ConfirmDialog
 from app.ui.dialogs.export_dialog import ExportDialog, ExportFlowState, ExportPhase
+from app.ui.dialogs.history_dialog import HistoryDialog
 from app.ui.dialogs.settings_dialog import SettingsDialog
 from app.ui.icons import IconSize, app_icon, apply_pointer_cursors, refresh_icons
 from app.ui.pages.compress import InspectorPanel
@@ -198,6 +201,8 @@ class MainWindow(QMainWindow):
         self._settings = settings
         self._theme = settings.resolved_theme()
         self._settings_dialog: SettingsDialog | None = None
+        self._history = HistoryService()
+        self._history_dialog: HistoryDialog | None = None
         self._export_dialog: ExportDialog | None = None
         self._overwrite_export = False
         self._import_registry = ImportRegistry()
@@ -386,6 +391,14 @@ class MainWindow(QMainWindow):
         divider_after_estimate = Divider(vertical=True)
         divider_after_estimate.setFixedHeight(16)
         layout.addWidget(divider_after_estimate)
+
+        history_button = IconTextButton("history", "History", IconSize.SM)
+        history_button.setObjectName("HistoryButton")
+        history_button.setProperty("variant", "ghost")
+        history_button.setToolTip("View previous processing sessions")
+        history_button.clicked.connect(self._on_open_history)
+        layout.addWidget(history_button)
+
         settings_button = IconTextButton("settings", "Settings", IconSize.SM)
         settings_button.setProperty("variant", "ghost")
         settings_button.setToolTip("Open application settings")
@@ -545,6 +558,14 @@ class MainWindow(QMainWindow):
         self._apply_theme(self._settings.resolved_theme())
         self._sync_preview()
         self._refresh_summary()
+
+    def _on_open_history(self) -> None:
+        if self._history_dialog is None:
+            dialog = HistoryDialog(self._history, self)
+            self._history_dialog = dialog
+            dialog.finished.connect(lambda: setattr(self, "_history_dialog", None))
+        self._history_dialog.refresh()
+        self._history_dialog.exec()
 
     def _toggle_theme(self) -> None:
         new_theme = "light" if self._theme == "dark" else "dark"
@@ -1187,6 +1208,9 @@ class MainWindow(QMainWindow):
         failed_count = sum(1 for file, _ in self._export_entries if file.status == "error")
         remaining = len(self._export_entries) - done_count - failed_count
         total_bytes = sum(result.output_bytes for result in results if result.ok)
+        record_history = getattr(self, "_record_history", None)
+        if record_history is not None:
+            record_history(results, done_count, failed_count, cancelled)
         target = self._last_output_dir or self._settings.output_directory or "source folder"
         status = f"Exported {done_count} file(s) ({format_size(total_bytes / (1024 * 1024))}) to {target}"
         if failed_count:
@@ -1251,6 +1275,52 @@ class MainWindow(QMainWindow):
                 )
             )
         self._export_cancel_requested = False
+
+    def _record_history(
+        self,
+        results: list[ProcessResult],
+        done_count: int,
+        failed_count: int,
+        cancelled: bool,
+    ) -> None:
+        """Append one processed session to the local history store."""
+        history = getattr(self, "_history", None)
+        entries = getattr(self, "_export_entries", None)
+        if history is None or not entries:
+            return
+        original_bytes = sum(int(round(file.original_mb * 1024 * 1024)) for file, _ in entries)
+        output_bytes = sum(result.output_bytes for result in results if result.ok)
+        if cancelled:
+            status = "cancelled"
+        elif failed_count:
+            status = "failed"
+        else:
+            status = "completed"
+        with contextlib.suppress(OSError):
+            history.append(
+                HistoryRecord(
+                    timestamp=now_timestamp(),
+                    operation=self._history_operation(),
+                    file_count=len(entries),
+                    succeeded=done_count,
+                    failed=failed_count,
+                    original_bytes=original_bytes,
+                    output_bytes=output_bytes,
+                    status=status,
+                    destination=getattr(self, "_export_output_dir", ""),
+                )
+            )
+
+    def _history_operation(self) -> str:
+        options = getattr(self, "_export_options", None)
+        fmt = getattr(options, "fmt", "")
+        entries = getattr(self, "_export_entries", [])
+        if not fmt or not entries:
+            return "Export"
+        aliases = {"JPG": "JPEG", "TIF": "TIFF"}
+        sources = {aliases.get(file.ext.upper(), file.ext.upper()) for file, _ in entries}
+        mode = "Compress" if sources == {fmt.upper()} else "Convert"
+        return f"{mode} · {fmt}"
 
     def _on_cancel_export(self) -> None:
         if self._export_worker is None:

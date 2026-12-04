@@ -917,6 +917,116 @@ QCheckBox[role="settings-preference"] {
     border-color: #004AC6;
 }
 
+/* ---- History dialog ---- */
+#HistoryDialog {
+    background: transparent;
+}
+#HistoryFrame {
+    background: #FAF8FF;
+    border: 1px solid #C3C6D7;
+    border-radius: 12px;
+}
+#HistoryHeader {
+    background: #FFFFFF;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom: 1px solid #E1E2ED;
+}
+#HistoryHeaderIcon {
+    background: transparent;
+}
+#HistoryHeaderTitle {
+    color: #191B23;
+    font-size: 15px;
+    font-weight: 600;
+}
+QToolButton#HistoryCloseButton {
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+}
+QToolButton#HistoryCloseButton:hover {
+    background: #E7E7F3;
+}
+QToolButton#HistoryCloseButton:pressed {
+    background: #E1E2ED;
+}
+#HistoryScrollArea {
+    background: #FAF8FF;
+    border: none;
+}
+#HistoryContent {
+    background: transparent;
+}
+#HistoryHeading {
+    color: #191B23;
+    font-size: 16px;
+    font-weight: 600;
+}
+#HistoryCount {
+    color: #6E7286;
+    font-size: 11px;
+}
+#HistoryEmpty {
+    color: #6E7286;
+    font-size: 12px;
+    padding: 32px;
+}
+#HistoryCard {
+    background: #FFFFFF;
+    border: 1px solid #E1E2ED;
+    border-radius: 10px;
+}
+#HistoryCardTitle {
+    color: #191B23;
+    font-size: 13px;
+    font-weight: 600;
+}
+#HistoryCardDate {
+    color: #6E7286;
+    font-size: 11px;
+}
+#HistoryCardStats {
+    color: #434655;
+    font-size: 12px;
+}
+#HistoryCardDestination {
+    color: #6E7286;
+    font-size: 11px;
+}
+#HistoryStatus {
+    background: #EDEDF9;
+    color: #6E7286;
+    border-radius: 9999px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 600;
+}
+#HistoryStatus[state="completed"] {
+    background: #EAF7EE;
+    color: #15803D;
+}
+#HistoryStatus[state="failed"] {
+    background: #FFDAD6;
+    color: #BA1A1A;
+}
+#HistoryStatus[state="cancelled"] {
+    background: #EDEDF9;
+    color: #6E7286;
+}
+#HistoryFooter {
+    background: #FFFFFF;
+    border-top: 1px solid #E1E2ED;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+#HistoryFooter QPushButton {
+    min-height: 30px;
+    max-height: 30px;
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
 /* ---- UI density ---- */
 #Root[density="compact"] QPushButton { padding: 4px 8px; }
 #Root[density="compact"] QLabel { font-size: 11px; }

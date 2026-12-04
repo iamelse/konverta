@@ -5,7 +5,7 @@
 | Product Name | Konverta |
 | Source | [Product Requirements Document](PRD.md) §4, §5, §7, §11, §12 |
 | Scope | FR-01–FR-14, NFR-01–NFR-06, Release Acceptance Criteria |
-| Status | Phase 0–6 complete; FR-07 removed; FR-08/FR-11 held features; FR-12 pending; release validation pending |
+| Status | Phase 0–7 complete; FR-07 removed; FR-08/FR-11 held features; release validation pending |
 
 ## 1. Purpose
 
@@ -37,7 +37,7 @@ replacement for the PRD.
 | FR-09 | Batch Processing | P0 | Implemented | Phase 3 |
 | FR-10 | Output Management | P0 | Implemented in settings | Phase 3 |
 | FR-11 | Image Preview | P1 | Partial (After only; zoom & compare held) | Phase 4 |
-| FR-12 | Processing History | P1 | Not | Phase 7 |
+| FR-12 | Processing History | P1 | Implemented | Phase 7 |
 | FR-13 | Application Settings | P0 | Implemented (completion notice is a tooltip) | Phase 6 |
 | FR-14 | Local Privacy | P0 | Implemented | Phase 6 |
 | NFR-01 | Performance | — | Not | Cross-cutting |
@@ -71,7 +71,7 @@ here does **not** mean the related FR is functionally complete.
 - [x] Python entry point creates `QApplication`, loads bundled fonts, applies the saved theme, and shows the main window.
 - [x] Frameless main window with minimum size 1100 × 700, initial size 1320 × 840, and resize grip.
 - [x] Custom title bar with branding, local-only badge, theme toggle, minimize/maximize/close, drag, and double-click maximize.
-- [x] 48 px toolbar with Import menu (files or folder), Clear Completed, queue summary, and estimated output summary.
+- [x] 48 px toolbar with Import menu (files or folder), Clear Completed, queue summary, estimated output summary, History, and Settings.
 - [x] Three-pane workstation layout: batch queue, plain processed-image preview, inspector.
 - [x] Dark and light QSS themes applied through `app/ui/theme.py`.
 - [x] Bundled Inter, JetBrains Mono, and Material Symbols fonts loaded with icon fallback.
@@ -91,6 +91,7 @@ here does **not** mean the related FR is functionally complete.
 - [x] FR-09 progress UI: status bar, progress bar, counter, and timer-simulated export.
 - [x] FR-10 output UI: output-folder field, filename suffix, Browse/Open actions, and source-folder default in Settings.
 - [x] FR-11 preview UI: plain After-only image, per-file rotation buttons, temporary thumbnails, processed-preview rendering, and filename/dimensions header. Before/after comparison and zoom presets are held.
+- [x] FR-12 history UI: toolbar History button and a modal session list with status badges, local storage, and a confirm-guarded clear action.
 - [x] FR-13 settings UI: modal settings dialog for general, appearance, compression, processing, and local-privacy preferences backed by `QSettings`.
 - [x] FR-14 current constraint: no network/account/cloud/telemetry code in application source, local temporary-file cleanup, and a plain title-bar descriptor showing the app version.
 
@@ -518,27 +519,29 @@ Konverta must operate as a local-first application.
 
 **Priority:** P1
 
-Users should be able to view previous processing sessions.
+Users should be able to view previous processing sessions. Completed, failed,
+and cancelled exports are recorded automatically in a local JSON file and shown
+in a History dialog opened from the toolbar.
 
 #### Requirements
 
 Display:
 
-- [ ] Processing date.
-- [ ] Number of files.
-- [ ] Operation type.
-- [ ] Original total size.
-- [ ] Output total size.
-- [ ] Total space saved.
-- [ ] Processing status.
+- [x] Processing date.
+- [x] Number of files.
+- [x] Operation type.
+- [x] Original total size.
+- [x] Output total size.
+- [x] Total space saved.
+- [x] Processing status.
 
-- [ ] History may be stored locally.
+- [x] History may be stored locally.
 
 #### Acceptance Criteria
 
-- [ ] Previous sessions can be viewed.
-- [ ] History is stored locally.
-- [ ] Clearing history does not delete output files.
+- [x] Previous sessions can be viewed.
+- [x] History is stored locally.
+- [x] Clearing history does not delete output files.
 
 ## 11. Non-Functional Requirements Checklist
 
