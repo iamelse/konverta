@@ -16,16 +16,16 @@ A local-first Windows desktop application for compressing, converting, resizing,
 - Orientation-safe previews with background processing
 - Metadata policies, conflict-safe filenames, and output-folder actions
 - Batch progress, cancellation, retry, and a local-first settings dialog
-- Everything runs offline — no uploads, no telemetry
+- Fully offline — no uploads, no telemetry
 
 ## Status
 
 The single-window PySide6 interface is implemented. Real file import, queue
 management, compression, conversion, resizing, metadata handling, output
-writing, batch progress, cancellation, retry, conflict-safe filenames, output-folder
-actions, metadata policies, orientation-safe previews, background processed
-previews, RAW development through LibRaw, and a local-first settings dialog are
-wired through workers. Processing history is still planned.
+writing, batch progress, cancellation, retry, conflict-safe filenames,
+output-folder actions, metadata policies, orientation-safe previews, background
+processed previews, RAW development through LibRaw, and a local-first settings
+dialog are wired through workers. Processing history is still planned.
 
 ## Documentation
 
@@ -48,36 +48,39 @@ pip install -r requirements.txt
 python main.py
 ```
 
-`main.py` otomatis memakai `.venv` saat PySide6 hanya tersedia di sana.
+`main.py` automatically uses `.venv` when PySide6 is only available there.
 
 ## Build (Windows)
 
-Build ini menghasilkan aplikasi onedir di `dist/Konverta/Konverta.exe` yang bisa dipakai tanpa Python,
-plugin, atau dependency tambahan. `requirements.txt` tidak diubah; PyInstaller hanya dipasang saat build.
+The build produces a onedir application at `dist/Konverta/Konverta.exe` that runs
+without Python, plugins, or additional dependencies. `requirements.txt` is left
+unchanged; PyInstaller is installed only during the build.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
 
-Skrip build juga menjalankan `dist/KonvertaSmokeTest/KonvertaSmokeTest.exe` untuk memastikan resource,
-codec (JPEG/PNG/WebP/AVIF/HEIC), dan decoder RAW native ikut ter-bundel. Jika Inno Setup terpasang,
-skrip langsung membuat installer satu file.
+The build script also runs `dist/KonvertaSmokeTest/KonvertaSmokeTest.exe` to verify
+that resources, codecs (JPEG/PNG/WebP/AVIF/HEIC), and the native RAW decoder are
+bundled correctly. If Inno Setup is installed, the script also produces a
+single-file installer.
 
-Pasang [Inno Setup](https://jrsoftware.org/isinfo.php) bila belum ada:
+Install [Inno Setup](https://jrsoftware.org/isinfo.php) if it is not available yet:
 
 ```powershell
 winget install --id JRSoftware.InnoSetup -e
 ```
 
-Installer memakai wizard standar, memasang aplikasi untuk semua user di Program Files, serta membuat
-shortcut Start Menu dan desktop. Aplikasi langsung dibuka setelah instalasi selesai. Untuk build
-aplikasi saja tanpa installer, tambahkan `-SkipInstaller`.
+The installer uses a standard wizard, installs the application for all users in
+Program Files, and creates Start Menu and desktop shortcuts. The application
+launches automatically after installation. To build the application without the
+installer, add `-SkipInstaller`.
 
-Hasil akhir:
+Final outputs:
 
 - `dist\Konverta\Konverta.exe`
 - `dist\Konverta-Setup-1.0.0.exe`
 
 ## License
 
-Belum ditentukan.
+Not specified yet.
