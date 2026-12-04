@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelForge — Exported Icon Pack</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; background: #faf8ff; color: #191b23; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .subtitle { color: #434655; margin-bottom: 1.5rem; }
+    .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+    button { padding: 0.5rem 1rem; border: 1px solid #c3c6d7; border-radius: 6px; background: #fff; cursor: pointer; }
+    button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .category { margin-bottom: 2rem; }
+    .category h2 { font-size: 1.1rem; margin-bottom: 0.75rem; border-bottom: 1px solid #c3c6d7; padding-bottom: 0.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }
+    .card { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem; border: 1px solid #c3c6d7; border-radius: 8px; background: #fff; text-align: center; }
+    .card img { display: block; }
+    .label { font-size: 0.85rem; font-weight: 500; }
+    .filename { font-size: 0.7rem; color: #737686; font-family: monospace; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>PixelForge Icon Pack</h1>
+  <p class="subtitle">8 categories · 48 icons · 87 SVG assets</p>
+  <div class="controls">
+    <button type="button" data-variant="mono" class="active">Monochrome</button>
+    <button type="button" data-variant="duotone">Duotone</button>
+  </div>
+  <div id="grid-root"></div>
+  <script>
+    const categories = [
+      {
+        id: 'app-window',
+        title: 'Application & Window Controls',
+        items: [
+          { name: 'app-logo', label: 'App Logo' },
+          { name: 'local-shield', label: 'Local Shield' },
+          { name: 'theme-dark', label: 'Theme Dark' },
+          { name: 'theme-light', label: 'Theme Light' },
+          { name: 'window-minimize', label: 'Minimize' },
+          { name: 'window-maximize', label: 'Maximize' },
+          { name: 'window-close', label: 'Window Close' },
+        ],
+      },
+      {
+        id: 'file-management',
+        title: 'File Management & Import',
+        items: [
+          { name: 'add-image', label: 'Add Image' },
+          { name: 'add-folder', label: 'Add Folder' },
+          { name: 'folder-upload', label: 'Folder Upload' },
+          { name: 'layers', label: 'Layers' },
+          { name: 'export', label: 'Export' },
+          { name: 'clear-queue', label: 'Clear Queue' },
+        ],
+      },
+      {
+        id: 'processing-comparison',
+        title: 'Image Processing & Comparison',
+        items: [
+          { name: 'compress', label: 'Compress' },
+          { name: 'resize', label: 'Resize' },
+          { name: 'compare', label: 'Compare' },
+          { name: 'convert-format', label: 'Convert Format' },
+        ],
+      },
+      {
+        id: 'formats',
+        title: 'Image Format Types',
+        items: [
+          { name: 'format-webp', label: 'WebP' },
+          { name: 'format-avif', label: 'AVIF' },
+          { name: 'format-jpeg', label: 'JPEG' },
+          { name: 'format-png', label: 'PNG' },
+          { name: 'format-tiff', label: 'TIFF' },
+          { name: 'format-heic', label: 'HEIC' },
+          { name: 'format-gif', label: 'GIF' },
+          { name: 'format-bmp', label: 'BMP' },
+          { name: 'format-raw', label: 'RAW' },
+        ],
+      },
+      {
+        id: 'settings-metadata',
+        title: 'Settings & Metadata',
+        items: [
+          { name: 'metadata', label: 'Metadata' },
+          { name: 'gps-location', label: 'GPS Location' },
+          { name: 'color-profile', label: 'Color Profile' },
+          { name: 'output-folder', label: 'Output Folder' },
+        ],
+      },
+      {
+        id: 'status-feedback',
+        title: 'Status & Feedback',
+        items: [
+          { name: 'success', label: 'Success' },
+          { name: 'warning', label: 'Warning' },
+          { name: 'error', label: 'Error' },
+          { name: 'loading', label: 'Loading' },
+        ],
+      },
+      {
+        id: 'general-controls',
+        title: 'General Controls',
+        items: [
+          { name: 'zoom-in', label: 'Zoom In' },
+          { name: 'zoom-out', label: 'Zoom Out' },
+          { name: 'fit-screen', label: 'Fit Screen' },
+          { name: 'aspect-lock', label: 'Aspect Lock' },
+          { name: 'link-off', label: 'Link Off' },
+          { name: 'close', label: 'Close' },
+        ],
+      },
+      {
+        id: 'app-controls',
+        title: 'App Controls',
+        items: [
+          { name: 'settings', label: 'Settings' },
+          { name: 'memory', label: 'Memory' },
+          { name: 'select-all', label: 'Select All' },
+          { name: 'delete', label: 'Delete' },
+          { name: 'rotate-ccw', label: 'Rotate Left' },
+          { name: 'rotate-cw', label: 'Rotate Right' },
+          { name: 'restart-alt', label: 'Reset' },
+          { name: 'search', label: 'Search' },
+        ],
+      },
+    ];
+    let activeVariant = 'mono';
+    const root = document.getElementById('grid-root');
+    function render() {
+      root.innerHTML = '';
+      categories.forEach(cat => {
+        const section = document.createElement('section');
+        section.className = 'category';
+        const heading = document.createElement('h2');
+        heading.textContent = cat.title;
+        section.appendChild(heading);
+        const grid = document.createElement('div');
+        grid.className = 'grid';
+        cat.items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          const suffix = activeVariant === 'duotone' ? '-duotone' : '';
+          const filename = item.name + suffix + '.svg';
+          card.innerHTML = `<img src="${filename}" width="32" height="32" alt="${item.label}"><span class="label">${item.label}</span><span class="filename">${filename}</span>`;
+          grid.appendChild(card);
+        });
+        section.appendChild(grid);
+        root.appendChild(section);
+      });
+    }
+    document.querySelectorAll('[data-variant]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeVariant = btn.getAttribute('data-variant');
+        document.querySelectorAll('[data-variant]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render();
+      });
+    });
+    render();
+  </script>
+</body>
+</html>

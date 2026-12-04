@@ -1,0 +1,9 @@
+PySide6
+pyvips
+Pillow
+rawpy
+pillow-heif
+pillow-avif-plugin
+PyExifTool
+pytest
+ruff
