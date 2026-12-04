@@ -5,7 +5,7 @@
 | Product Name | Konverta |
 | Source | [Product Requirements Document](PRD.md) §4, §5, §7, §11, §12 |
 | Scope | FR-01–FR-14, NFR-01–NFR-06, Release Acceptance Criteria |
-| Status | Phase 0–6 complete; FR-07 removed; Phase 7 and release validation pending |
+| Status | Phase 0–6 complete; FR-07 removed; FR-08/FR-11 held features; FR-12 pending; release validation pending |
 
 ## 1. Purpose
 
@@ -20,31 +20,46 @@ replacement for the PRD.
 - `[ ]` — not implemented yet.
 - `Implemented` — requirement is fully working against its acceptance criteria.
 - `Partial` — UI, configuration, or simulation exists; functional acceptance is not met.
+- `Held` — feature was intentionally paused; partial scaffolding may remain in the code.
 - `Not` — no meaningful implementation exists.
 - `Removed` — requirement was withdrawn and is out of scope.
 
 | ID | Requirement | Priority | Current status | Target phase |
 | --- | --- | --- | --- | --- |
 | FR-01 | Image Import | P0 | Implemented | Phase 1 |
-| FR-02 | File Queue Management | P0 | Implemented | Phase 1 |
-| FR-03 | Image Compression | P0 | Implemented | Phase 2 |
+| FR-02 | File Queue Management | P0 | Partial (no dimensions in queue) | Phase 1 |
+| FR-03 | Image Compression | P0 | Partial (lossless toggle inert) | Phase 2 |
 | FR-04 | Image Format Conversion | P0 | Implemented | Phase 2 |
 | FR-05 | Image Resizing | P0 | Implemented | Phase 2 |
-| FR-06 | RAW Image Processing | P1 | Implemented | Phase 5 |
+| FR-06 | RAW Image Processing | P1 | Partial (bit depth/ICC not honored) | Phase 5 |
 | FR-07 | GIF Handling | P1 | Removed | N/A |
-| FR-08 | Metadata Management | P1 | Deferred (strip-only) | Phase 4 |
+| FR-08 | Metadata Management | P1 | Held (strip-only) | Phase 4 |
 | FR-09 | Batch Processing | P0 | Implemented | Phase 3 |
 | FR-10 | Output Management | P0 | Implemented in settings | Phase 3 |
-| FR-11 | Image Preview | P1 | Implemented (After only) | Phase 4 |
+| FR-11 | Image Preview | P1 | Partial (After only; zoom & compare held) | Phase 4 |
 | FR-12 | Processing History | P1 | Not | Phase 7 |
-| FR-13 | Application Settings | P0 | Implemented | Phase 6 |
+| FR-13 | Application Settings | P0 | Implemented (completion notice is a tooltip) | Phase 6 |
 | FR-14 | Local Privacy | P0 | Implemented | Phase 6 |
 | NFR-01 | Performance | — | Not | Cross-cutting |
-| NFR-02 | Reliability | — | Partial | Cross-cutting |
+| NFR-02 | Reliability | — | Implemented | Cross-cutting |
 | NFR-03 | Usability | — | Partial | Cross-cutting |
 | NFR-04 | Compatibility | — | Partial | Cross-cutting |
-| NFR-05 | Privacy | — | Partial | Cross-cutting |
+| NFR-05 | Privacy | — | Implemented | Cross-cutting |
 | NFR-06 | Accessibility | — | Partial | Cross-cutting |
+
+### 2.1 Held / Deferred Features
+
+The following features are intentionally paused and are **not** counted as
+regressions. Partial scaffolding may remain in the code.
+
+- **FR-08 Metadata UI** — held. Exports always strip EXIF/ICC; `MetadataSection`
+  exists but is not mounted in the inspector.
+- **FR-11 Before/after comparison** — held. The preview is After only.
+- **FR-11 Preview zoom controls** — held. `PreviewPane.set_zoom()` and
+  `set_fit()` exist but no controls are exposed; the preview always fits.
+
+Known mismatches treated as bugs (not held): queue-card dimensions, the inert PNG
+lossless toggle, and RAW 16-bit output / ICC tagging.
 
 ## 3. Phase 0 — Completed UI Baseline
 
@@ -68,14 +83,14 @@ here does **not** mean the related FR is functionally complete.
 ### 3.2 UI baseline by FR
 
 - [x] FR-01 UI entry points: Import Files dialog, Import Folder dialog, extension filter, drop zone, and drop signal.
-- [x] FR-02 queue presentation: mock cards show thumbnail, filename, format badge, dimensions, size, status, error note, and single selection.
+- [x] FR-02 queue presentation: cards show thumbnail, filename, format badge, size/estimate, status, error note, and single selection. Dimensions are shown only in the preview header.
 - [x] FR-03 compression UI: preset buttons, quality slider from 1–100, displayed quality value, and estimated size.
 - [x] FR-04 destination-format UI: JPEG, PNG, WebP, AVIF, TIFF, HEIC, and BMP pills.
 - [x] FR-05 resize UI: Dimensions/Percent modes, width/height inputs, integer validators, percentage slider, and aspect-lock toggle.
-- [ ] FR-08 metadata UI is hidden; every export removes EXIF and ICC data.
+- [ ] FR-08 metadata UI is held/hidden; every export removes EXIF and ICC data.
 - [x] FR-09 progress UI: status bar, progress bar, counter, and timer-simulated export.
 - [x] FR-10 output UI: output-folder field, filename suffix, Browse/Open actions, and source-folder default in Settings.
-- [x] FR-11 preview UI: plain After-only image, zoom presets with scrollbars, per-file rotation buttons, temporary thumbnails, processed-preview rendering, and filename/dimensions header.
+- [x] FR-11 preview UI: plain After-only image, per-file rotation buttons, temporary thumbnails, processed-preview rendering, and filename/dimensions header. Before/after comparison and zoom presets are held.
 - [x] FR-13 settings UI: modal settings dialog for general, appearance, compression, processing, and local-privacy preferences backed by `QSettings`.
 - [x] FR-14 current constraint: no network/account/cloud/telemetry code in application source, local temporary-file cleanup, and a plain title-bar descriptor showing the app version.
 
@@ -119,7 +134,7 @@ Display the following information:
 - [x] Filename.
 - [x] File format.
 - [x] File size.
-- [x] Image dimensions.
+- [ ] Image dimensions in the queue card. (Currently shown only in the preview header.)
 - [x] Processing status.
 
 Users must be able to:
@@ -147,11 +162,11 @@ Users must be able to compress supported image files.
 
 #### Requirements
 
-Provide the following compression presets:
+Provide the following compression presets (UI labels in parentheses):
 
-- [x] Maximum Quality
+- [x] Maximum Quality (`Maximum`)
 - [x] Balanced
-- [x] Smallest Size
+- [x] Smallest Size (`Smallest`)
 - [x] Custom
 
 Provide format-aware quality controls.
@@ -163,7 +178,7 @@ For JPEG, WebP, and AVIF:
 
 For PNG:
 
-- [x] Provide lossless optimization.
+- [ ] Provide a working lossless optimization toggle. (Bug: the checkbox exists but is inert; PNG optimization is always enabled.)
 - [x] Provide compression effort settings where supported.
 - [x] Do not expose JPEG-style lossy quality controls unless a separate lossy PNG mode is implemented.
 
@@ -336,9 +351,9 @@ Exports default to removing all metadata; user-facing metadata configuration is 
 
 #### Options
 
-- [ ] Preserve All Metadata (deferred).
+- [ ] Preserve All Metadata (held).
 - [x] Remove All Metadata.
-- [ ] Preserve Selected Metadata (deferred).
+- [ ] Preserve Selected Metadata (held).
 
 Metadata categories may include:
 
@@ -372,19 +387,19 @@ Users must be able to preview images before processing.
 #### Requirements
 
 - [x] Display image thumbnail.
-- [x] Display original image preview.
+- [ ] Display original image preview. (Held: the preview is After only.)
 - [x] Display processed preview when available.
 - [x] Show original dimensions.
 - [x] Show estimated output dimensions.
-- [x] Show original file size.
-- [x] Show estimated output size.
-- [x] Zoom presets keep `100%` as one-to-one pixels and keep `Fit` as a separate mode.
-- [x] Zoomed images use scrollbars instead of drag-pan controls.
+- [x] Show original file size. (Shown in the queue card and toolbar summary, not the preview pane.)
+- [x] Show estimated output size. (Shown in the queue card and toolbar summary, not the preview pane.)
+- [ ] Zoom presets keep `100%` as one-to-one pixels and keep `Fit` as a separate mode. (Held: no zoom controls are exposed in the UI.)
+- [ ] Zoomed images use scrollbars instead of drag-pan controls. (Held with the zoom controls.)
 - [x] The preview follows the processed image aspect instead of forcing landscape.
 - [x] Selected-file rotation is available with 90° left, 90° right, and reset controls.
 - [x] Rotation is applied to the processed preview and exported file.
 
-- [ ] A before-and-after comparison interface is deferred; the preview is After only.
+- [ ] A before-and-after comparison interface is deferred; the preview is After only. (Held.)
 - [x] Preview generation must use temporary data and must not overwrite original files.
 
 #### Acceptance Criteria
@@ -411,8 +426,8 @@ Users must be able to convert supported RAW files.
 - [x] Provide basic RAW development settings:
   - [x] White balance.
   - [x] Exposure compensation.
-  - [x] Output color space.
-  - [x] Output bit depth.
+  - [ ] Output color space. (Partial: forwarded to LibRaw but no ICC profile is written to the output.)
+  - [ ] Output bit depth. (Bug: the 8/16-bit option always produces 8-bit output.)
 - [x] Display a RAW format indicator in the queue.
 
 - [x] Advanced RAW controls may be simplified in the first release.
@@ -536,10 +551,10 @@ Display:
 
 ### NFR-02: Reliability
 
-- [ ] Original files must never be overwritten by default.
-- [ ] Failed operations must not leave incomplete files presented as successful output.
-- [ ] File errors must be isolated.
-- [ ] Temporary files must be cleaned up safely.
+- [x] Original files must never be overwritten by default.
+- [x] Failed operations must not leave incomplete files presented as successful output.
+- [x] File errors must be isolated.
+- [x] Temporary files must be cleaned up safely.
 
 ### NFR-03: Usability
 
@@ -556,10 +571,10 @@ Display:
 
 ### NFR-05: Privacy
 
-- [ ] Local processing.
-- [ ] No mandatory internet connection.
-- [ ] No cloud dependencies.
-- [ ] No image upload functionality.
+- [x] Local processing.
+- [x] No mandatory internet connection.
+- [x] No cloud dependencies.
+- [x] No image upload functionality.
 
 ### NFR-06: Accessibility
 
