@@ -97,4 +97,6 @@ Final outputs:
 
 ## License
 
-Not specified yet.
+Konverta is released under the [MIT License](LICENSE). See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled third-party
+components, fonts, and icons.

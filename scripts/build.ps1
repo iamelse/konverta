@@ -34,6 +34,9 @@ try {
     & $python -m PyInstaller --noconfirm --clean (Join-Path $root "konverta.spec")
     if (-not $?) { throw "PyInstaller build failed." }
 
+    Copy-Item -LiteralPath (Join-Path $root "THIRD_PARTY_NOTICES.md") -Destination (Join-Path $root "dist\Konverta\THIRD_PARTY_NOTICES.md") -Force
+    Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination (Join-Path $root "dist\Konverta\LICENSE") -Force
+
     & $python -m PyInstaller --noconfirm --clean (Join-Path $root "smoke.spec")
     if (-not $?) { throw "Smoke test build failed." }
 

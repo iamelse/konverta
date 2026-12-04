@@ -72,8 +72,11 @@ def resource_config(root: Path) -> tuple[list, list, list[str], list[str]]:
     datas = _unique(
         rawpy_datas
         + [
-            (str(root / "assets"), "assets"),
+            (str(root / "assets" / "fonts"), "assets/fonts"),
+            (str(root / "assets" / "icons"), "assets/icons"),
             (str(root / "app" / "ui" / "themes"), "app/ui/themes"),
+            (str(root / "THIRD_PARTY_NOTICES.md"), "."),
+            (str(root / "LICENSE"), "."),
         ]
     )
     binaries = _unique(rawpy_binaries + heif_binaries)

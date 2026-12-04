@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 import rawpy
+from PIL import Image
 
 from app.core.constants import ASSETS_DIR, FONT_FILES, ICONS_DIR, THEMES_DIR
 from app.core.processing import ProcessingOptions
@@ -33,12 +34,13 @@ def main() -> int:
     for name in FORMATS:
         check(formats.get(name, False), f"{name} encoder available")
 
-    source = ASSETS_DIR / "samples" / "alpine_lake.jpg"
-    check(source.is_file(), "bundled sample image")
-    image = decode(source)
-    check(image.width > 0 and image.height > 0, "JPEG decode")
-
     with tempfile.TemporaryDirectory() as directory:
+        source = Path(directory) / "sample.jpg"
+        Image.new("RGB", (64, 48), (32, 96, 160)).save(source, format="JPEG")
+        check(source.is_file(), "generated sample image")
+        image = decode(source)
+        check(image.width > 0 and image.height > 0, "JPEG decode")
+
         for name in FORMATS:
             destination = Path(directory) / f"roundtrip{ProcessingOptions(fmt=name).extension}"
             encode(image, destination, ProcessingOptions(fmt=name))
